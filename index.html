@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Research Grant Assistant Demo</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <span></span>
+            <span></span>
+          </div>
+          <div>
+            <h1>Grant Assistant</h1>
+            <p>เดโม่ผู้ช่วยขอทุนวิจัย มข.</p>
+          </div>
+        </div>
+
+        <section class="panel profile-panel" aria-labelledby="profile-title">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Researcher Profile</p>
+              <h2 id="profile-title">โปรไฟล์นักวิจัย</h2>
+            </div>
+            <span class="status-dot"></span>
+          </div>
+
+          <label>
+            สาขา
+            <select id="fieldInput">
+              <option value="ai">AI / Data Science</option>
+              <option value="health">Health Informatics</option>
+              <option value="iot">IoT / Smart City</option>
+              <option value="education">Educational Technology</option>
+            </select>
+          </label>
+
+          <label>
+            ตำแหน่ง
+            <select id="roleInput">
+              <option value="new_researcher">นักวิจัยรุ่นใหม่</option>
+              <option value="student">นักศึกษาปริญญาตรี/โท</option>
+              <option value="lecturer">อาจารย์รุ่นใหม่</option>
+            </select>
+          </label>
+
+          <label>
+            หัวข้องานวิจัย
+            <textarea id="topicInput" rows="4">ระบบ AI ช่วยวิเคราะห์ข้อมูลสุขภาพภาษาไทย และสรุปความเสี่ยงเบื้องต้นสำหรับคลินิกชุมชน</textarea>
+          </label>
+
+          <button id="matchButton" class="primary-button" type="button">
+            <span class="button-icon" aria-hidden="true">⌕</span>
+            แนะนำทุน
+          </button>
+        </section>
+
+        <section class="panel data-panel" aria-labelledby="data-title">
+          <div class="section-head tight">
+            <div>
+              <p class="eyebrow">Data Pipeline</p>
+              <h2 id="data-title">สถานะข้อมูล</h2>
+            </div>
+          </div>
+          <div class="pipeline">
+            <div>
+              <strong>A</strong>
+              <span>IE</span>
+              <small>17 fields</small>
+            </div>
+            <div>
+              <strong>B</strong>
+              <span>RAG</span>
+              <small>42 chunks</small>
+            </div>
+            <div>
+              <strong>C</strong>
+              <span>Match</span>
+              <small>3 grants</small>
+            </div>
+            <div>
+              <strong>D</strong>
+              <span>Review</span>
+              <small>rubric</small>
+            </div>
+          </div>
+        </section>
+      </aside>
+
+      <main class="workspace">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">SC 313 761 Seminar in Computer Science</p>
+            <h2>ระบบผู้ช่วยขอทุนวิจัยสำหรับนักวิจัยรุ่นใหม่</h2>
+          </div>
+          <div class="top-actions" role="tablist" aria-label="มุมมอง">
+            <button class="tab-button active" data-view="assistant" type="button">ผู้ช่วย</button>
+            <button class="tab-button" data-view="evaluation" type="button">วัดผล</button>
+            <button class="tab-button" data-view="admin" type="button">ข้อมูลทุน</button>
+          </div>
+        </header>
+
+        <section id="assistantView" class="view active-view" aria-label="มุมมองผู้ช่วย">
+          <div class="grant-column">
+            <section class="panel recommendations" aria-labelledby="recommend-title">
+              <div class="section-head">
+                <div>
+                  <p class="eyebrow">Semantic Recommendation</p>
+                  <h2 id="recommend-title">ทุนที่เหมาะกับคุณ</h2>
+                </div>
+                <output id="matchSummary" class="summary-pill">พร้อมวิเคราะห์</output>
+              </div>
+              <div id="grantList" class="grant-list"></div>
+            </section>
+
+            <section class="panel eligibility" aria-labelledby="eligibility-title">
+              <div class="section-head tight">
+                <div>
+                  <p class="eyebrow">Eligibility Check</p>
+                  <h2 id="eligibility-title">เช็คคุณสมบัติ</h2>
+                </div>
+              </div>
+              <div id="eligibilityResult" class="eligibility-box"></div>
+            </section>
+          </div>
+
+          <div class="assistant-column">
+            <section class="panel chat-panel" aria-labelledby="chat-title">
+              <div class="section-head">
+                <div>
+                  <p class="eyebrow">RAG With Citations</p>
+                  <h2 id="chat-title">ถามระเบียบทุน</h2>
+                </div>
+                <span id="ragMode" class="mode-badge">Hybrid</span>
+              </div>
+
+              <div id="chatLog" class="chat-log" aria-live="polite"></div>
+
+              <div class="quick-questions" aria-label="คำถามตัวอย่าง">
+                <button data-question="ทุนนี้ต้องเป็นนักวิจัยรุ่นใหม่ไหม" type="button">คุณสมบัติผู้สมัคร</button>
+                <button data-question="มีงบประมาณสูงสุดเท่าไหร่" type="button">งบประมาณ</button>
+                <button data-question="ต้องแนบเอกสารอะไรบ้าง" type="button">เอกสารแนบ</button>
+              </div>
+
+              <form id="chatForm" class="chat-form">
+                <input id="questionInput" type="text" placeholder="ถาม เช่น ทุนนี้ปิดรับเมื่อไหร่" autocomplete="off" />
+                <button class="icon-button" type="submit" aria-label="ส่งคำถาม">➜</button>
+              </form>
+            </section>
+
+            <section class="panel proposal-panel" aria-labelledby="proposal-title">
+              <div class="section-head">
+                <div>
+                  <p class="eyebrow">Proposal Assistant</p>
+                  <h2 id="proposal-title">ตรวจข้อเสนอวิจัย</h2>
+                </div>
+                <button id="reviewButton" class="secondary-button" type="button">ตรวจร่าง</button>
+              </div>
+              <textarea id="proposalInput" rows="7">โครงการนี้พัฒนาระบบ AI เพื่อช่วยสรุปข้อมูลสุขภาพภาษาไทยจากเวชระเบียนและให้คำแนะนำเบื้องต้นแก่คลินิกชุมชน โดยจะทดลองกับข้อมูลตัวอย่างและประเมินความถูกต้องของผลสรุป</textarea>
+              <div id="proposalReview" class="review-result"></div>
+            </section>
+          </div>
+        </section>
+
+        <section id="evaluationView" class="view" aria-label="มุมมองวัดผล">
+          <section class="panel evaluation-panel">
+            <div class="section-head">
+              <div>
+                <p class="eyebrow">Research Contribution</p>
+                <h2>เปรียบเทียบ RAG-only vs Hybrid</h2>
+              </div>
+              <span class="mode-badge">Demo metrics</span>
+            </div>
+            <div class="metric-grid">
+              <article>
+                <p>Faithfulness</p>
+                <div class="bar-pair">
+                  <span style="--value: 62%">RAG-only</span>
+                  <span style="--value: 84%">Hybrid</span>
+                </div>
+              </article>
+              <article>
+                <p>Answer Relevancy</p>
+                <div class="bar-pair">
+                  <span style="--value: 68%">RAG-only</span>
+                  <span style="--value: 88%">Hybrid</span>
+                </div>
+              </article>
+              <article>
+                <p>Retrieval Precision@3</p>
+                <div class="bar-pair">
+                  <span style="--value: 58%">RAG-only</span>
+                  <span style="--value: 81%">Hybrid</span>
+                </div>
+              </article>
+            </div>
+            <div class="experiment-note">
+              <strong>คำถามวิจัย:</strong>
+              การผสาน RAG กับ Structured KB จาก Information Extraction ช่วยให้ตอบคำถามเรื่องทุนได้แม่นและน่าเชื่อถือกว่า RAG อย่างเดียวหรือไม่
+            </div>
+          </section>
+        </section>
+
+        <section id="adminView" class="view" aria-label="มุมมองข้อมูลทุน">
+          <section class="panel admin-panel">
+            <div class="section-head">
+              <div>
+                <p class="eyebrow">Admin Data</p>
+                <h2>รายการทุนที่อัปเดตได้</h2>
+              </div>
+              <button id="simulateUpload" class="secondary-button" type="button">จำลองอัปเดต CSV</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>ชื่อทุน</th>
+                    <th>สาขา</th>
+                    <th>งบสูงสุด</th>
+                    <th>เดดไลน์</th>
+                    <th>สถานะ</th>
+                  </tr>
+                </thead>
+                <tbody id="grantTable"></tbody>
+              </table>
+            </div>
+          </section>
+        </section>
+      </main>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
